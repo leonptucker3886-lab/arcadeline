@@ -27,9 +27,9 @@ const GAMES=[
 {id:'bloodline',url:'https://bloodline-goodbyedawg-7221s-projects.vercel.app',img:'/img/bloodline.jpg',ic:'',name:'BLOODLINE: Crown & Concrete (18+)',genre:'Dynasty',tag:'18+ TESTING',testing:true,warn:'18+ ONLY. BLOODLINE contains strong language, violence, betrayal and adult themes (intimate scenes fade to black). It is in testing phase: expect bugs and balance changes, and progress may be reset.',desc:'Real-time dynasty of crime and crowns. Survive betrayal, find the hidden knife, keep your bloodline alive.',hint:'Pick events before the timer runs out. 18+. In testing phase.'},
 {id:'sunnfun',url:'https://www.leonlink.net/games/sun-n-fun.html',img:'https://www.leonlink.net/img/cards/sunnfun.jpg',ic:'🐰',name:'Sun N Fun: Escape the Trailer Park',desc:'Wake up in a locked garage owing a debt you do not remember. Find the clues, name the snitch, walk out at dawn.',hint:'Tap a place to visit it. Talk, search, and watch the suspicion meter.'},
 {id:'syntaxexcision',url:'https://www.leonlink.net/games/syntax-of-excision.html',img:'https://www.leonlink.net/img/cards/syntax-of-excision.jpg',ic:'🦊',name:'Syntax of Excision',desc:'Eight families rule a dying brain. You are the Cleaner. Interrogate them, purge or reclaim, and learn what a szpan really is.',hint:'Tap a family on the board. Answer right to break them.'},
-{id:'neonflush',url:'https://loudspeaker-gold.vercel.app/source/neon-flush/pp.html',img:'/img/neon-flush.jpg',ic:'',name:'Neon Flush',genre:'Card Roguelike',desc:'Neon poker roguelike: play hands to beat the blinds, survive 10 rule-bending boss blinds, stack 31 Wildcards, then go endless.',hint:'Tap cards to select, then Play or Discard.'},
-{id:'neondice',url:'https://loudspeaker-gold.vercel.app/source/neon-dice/index.html',img:'/img/neon-dice.jpg',ic:'',name:'Neon Dice',genre:'Dice Roguelike',desc:'Roll five dice, hold, re-roll and chase combos up to Neon Five. 22 charms, special dice, 9 bosses and endless mode.',hint:'Tap dice to hold, then Roll. Score combos to beat each target.'},
-{id:'neonroulette',url:'https://loudspeaker-gold.vercel.app/source/neon-roulette/index.html',img:'/img/neon-roulette.jpg',ic:'',name:'Neon Roulette',genre:'Betting Roguelike',desc:'Build a cursed wheel, stack chips and hit the target. Upgrade pockets, level bet types, beat 9 bosses.',hint:'Tap bets to place up to 3 chips, then Spin.'},
+{id:'neonflush',embed:true,url:'https://loudspeaker-gold.vercel.app/source/neon-flush/pp.html',img:'/img/neon-flush.jpg',ic:'',name:'Neon Flush',genre:'Card Roguelike',desc:'Neon poker roguelike: play hands to beat the blinds, survive 10 rule-bending boss blinds, stack 31 Wildcards, then go endless.',hint:'Tap cards to select, then Play or Discard.'},
+{id:'neondice',embed:true,url:'https://loudspeaker-gold.vercel.app/source/neon-dice/index.html',img:'/img/neon-dice.jpg',ic:'',name:'Neon Dice',genre:'Dice Roguelike',desc:'Roll five dice, hold, re-roll and chase combos up to Neon Five. 22 charms, special dice, 9 bosses and endless mode.',hint:'Tap dice to hold, then Roll. Score combos to beat each target.'},
+{id:'neonroulette',embed:true,url:'https://loudspeaker-gold.vercel.app/source/neon-roulette/index.html',img:'/img/neon-roulette.jpg',ic:'',name:'Neon Roulette',genre:'Betting Roguelike',desc:'Build a cursed wheel, stack chips and hit the target. Upgrade pockets, level bet types, beat 9 bosses.',hint:'Tap bets to place up to 3 chips, then Spin.'},
 ];
 let P=null,ITEMS=[],BADGES=[],user=null,nick=null,mode='in',cur=null,after=null;
 const STAKE=25;                 // flat Glow entry per token run (Leon's constitution)
@@ -93,7 +93,7 @@ async function loadLB(g){const {data}=await sb.from('arc_leaderboard').select('n
  $('lb').innerHTML=(data||[]).map(r=>`<li class="${r.nickname===nick?'me':''}"><span><span class="lv">Lv${r.lvl}</span>${avHtml(r.av||'🕹️',r.fr)} <span style="${r.co?'color:'+r.co:''}">${esc(r.nickname)}</span>${r.ti?`<span class="ti">${esc(r.ti)}</span>`:''}</span><b>${r.best}</b></li>`).join('')||'<li class="small">No scores yet. Be the first.</li>';
  if(user){const {data:b}=await sb.from('arc_scores').select('score').eq('game',g).eq('user_id',user.id).order('score',{ascending:false}).limit(1);$('best').textContent=b?.[0]?.score??'–'}else $('best').textContent='–'}
 function testWarn(g){let m=document.getElementById('tstmod');if(m)m.remove();m=document.createElement('div');m.id='tstmod';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(5,5,12,.85);display:flex;align-items:center;justify-content:center;padding:20px';m.innerHTML='<div style="max-width:380px;width:100%;background:#1b1430;border:2px solid #f5c542;border-radius:14px;padding:22px;color:#fff;text-align:center;font-family:inherit"><div style="display:inline-block;background:#f5c542;color:#1b1430;font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px;letter-spacing:1px">'+esc(g.tag||'IN TESTING')+'</div><h3 style="margin:12px 0 8px">'+esc(g.name)+'</h3><p style="margin:0 0 18px;line-height:1.4">'+esc(g.warn||(g.name+' is in testing phase. Expect bugs and changes. Progress may be reset.'))+'</p><button id="tstgo" style="width:100%;min-height:48px;font-size:17px;font-weight:800;border:0;border-radius:10px;background:#f5c542;color:#1b1430;margin-bottom:8px">Play anyway</button><button id="tstno" class="ghost" style="width:100%;min-height:44px">Back</button></div>';document.body.appendChild(m);document.getElementById('tstgo').onclick=()=>{location.href=g.url};document.getElementById('tstno').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}
-function openGame(id){cur=GAMES.find(g=>g.id===id);if(!cur)return;if(cur.url){if(cur.testing){testWarn(cur);return}location.href=cur.url;return}runMode=null;history.replaceState(null,'','#'+id);$('gtitle').textContent=cur.name;$('hint').textContent=cur.hint;$('score').textContent=0;go('play');loadLB(id);showStart()}
+function openGame(id){cur=GAMES.find(g=>g.id===id);if(!cur)return;if(cur.url&&!cur.embed){if(cur.testing){testWarn(cur);return}location.href=cur.url;return}runMode=null;history.replaceState(null,'','#'+id);$('gtitle').textContent=cur.name;$('hint').textContent=cur.hint;$('score').textContent=0;go('play');loadLB(id);showStart()}
 function overlay(html){const o=$('overlay');o.innerHTML=html;o.hidden=!html}
 function showStart(){const signed=!!user;ACT=null;
  const banner=(CHAL&&CHAL.g===cur.id)?`<div class="chb"><b>${esc(CHAL.n)}</b> challenges you: beat <b>${CHAL.s}</b> on ${cur.id==='dailysudoku'?esc("today's board"):esc(cur.name)}.<br><button onclick="acceptChallenge()">Accept \u2014 practice</button></div>`:'';
@@ -112,11 +112,26 @@ async function startRun(m){runMode=m;
   if(P)P.tokens=NB;renderWho();
  }
  if(typeof window!=='undefined')window.GL_RUN_MODE=m;   // games.js daily maker reads this
- overlay('');setChip(m);{const t=$('tchip');if(t){if(ACT&&ACT.g===cur.id){t.hidden=false;t.textContent='TARGET '+ACT.s}else t.hidden=true}}startGame(cur.id,onOver)}
+ overlay('');setChip(m);{const t=$('tchip');if(t){if(ACT&&ACT.g===cur.id){t.hidden=false;t.textContent='TARGET '+ACT.s}else t.hidden=true}}if(cur.embed)startEmbed();else startGame(cur.id,onOver)}
 function llTrack(){try{if(!window.LLProfile)return;LLProfile.init('arcadeline');LLProfile.unlock('first_play');
  const k='arc_ll_played',p=JSON.parse(localStorage.getItem(k)||'[]');if(p.indexOf(cur.id)<0){p.push(cur.id);localStorage.setItem(k,JSON.stringify(p))}if(p.length>=5)LLProfile.unlock('five_games');
  if(cur.id==='dailysudoku'){const d=new Date().toISOString().slice(0,10),s=JSON.parse(localStorage.getItem('arc_ll_daily')||'{}');if(s.last!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);s.n=s.last===y?(s.n||0)+1:1;s.last=d;localStorage.setItem('arc_ll_daily',JSON.stringify(s))}if(s.n>=3)LLProfile.unlock('daily_streak_3')}}catch(e){}}
 function llScore(s){try{if(window.LLProfile&&s>0)LLProfile.score(s)}catch(e){}}
+// --- Embedded games (Neon Flush / Dice / Roulette): run in an iframe, report the final score via postMessage
+const EMBED_ORIGIN='https://loudspeaker-gold.vercel.app';
+let EMB=null;
+function endEmbed(){if(!EMB)return;removeEventListener('message',EMB.h);if(EMB.box&&EMB.box.remove)EMB.box.remove();EMB=null}
+function startEmbed(){endEmbed();const g=cur,t0=performance.now();
+ const box=document.createElement('div');box.id='embbox';box.style.cssText='position:fixed;inset:0;z-index:9000;background:#0b0b14;display:flex;flex-direction:column';
+ const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#1b1430;color:#fff;font:600 13px system-ui';
+ bar.innerHTML='<span>'+esc(g.name)+' \u00b7 '+(runMode==='glow'?'GLOW RUN \u00b7 '+STAKE+' staked':'PRACTICE')+'</span>';
+ const q=document.createElement('button');q.className='ghost';q.textContent='End run';q.style.cssText='min-height:34px;padding:0 12px';bar.appendChild(q);
+ const f=document.createElement('iframe');f.src=g.url+(g.url.indexOf('?')<0?'?':'&')+'arcadeline=1';f.allow='autoplay';f.style.cssText='flex:1;width:100%;border:0;background:#0b0b14';
+ box.appendChild(bar);box.appendChild(f);document.body.appendChild(box);
+ const fin=s=>{if(!EMB||EMB.g!==g)return;endEmbed();s=Math.max(0,Math.round(Number(s)||0));$('score').textContent=s;onOver(s,(performance.now()-t0)/1000)};
+ const h=e=>{if(e.origin!==EMBED_ORIGIN||e.source!==f.contentWindow)return;const d=e.data;if(d&&d.type==='arcadeline:over')fin(Math.min(d.score,1e6))};
+ q.onclick=()=>{if(confirm('End this run now? Your score will be 0.'))fin(0)};
+ EMB={g:g,box:box,h:h};addEventListener('message',h)}
 async function onOver(score,dur){let msg='';llTrack();llScore(score);
  const glow=runMode==='glow';
  const wasChal=(ACT&&ACT.g===cur.id)?ACT:null;ACT=null;
