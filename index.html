@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arcadeline — original arcade games with leaderboards</title>
 <meta name="description" content="Original arcade games inspired by the classics. Free account, global leaderboards, personal bests.">
-<link rel="stylesheet" href="style.css?v=lobby1">
+<link rel="stylesheet" href="style.css?v=lobby1"><link rel="stylesheet" href="neon.css?v=1">
 <script>addEventListener("error",e=>{const o=document.getElementById("overlay");if(o){o.hidden=false;o.innerHTML="<p>Something went wrong loading the game.<br>Please refresh the page.</p><small>"+(e.message||"")+"</small>"}});</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
@@ -9,6 +9,7 @@
 <nav class="snav wrap" aria-label="Leonlink"><a href="https://www.leonlink.net/">Home</a><a href="https://www.leonlink.net/games.html">Games</a><a href="#" class="on" onclick="go('home');return false">&#128126; Arcadeline</a><a href="https://glowline.leonlink.net/">Glowline</a><a href="https://www.leonlink.net/blog.html">Blog</a><a href="https://www.leonlink.net/lineup/">Top 5</a><a href="https://www.leonlink.net/watchline/">Watchline</a><a href="https://www.leonlink.net/software.html">Software</a><a href="https://afterglow.leonlink.net/" class="casino">&#127920; Casino</a></nav></header>
 <main class="wrap">
 <section id="v-home">
+ <div class="nsky" aria-hidden="true"><div class="t">ARCADELINE</div><p>24 ORIGINAL GAMES &middot; GLOBAL HIGH SCORES</p><span class="ins">INSERT COIN &#9654; PRESS START</span><div class="g"></div></div>
  <h1 class="vh">Arcadeline: original arcade games with leaderboards</h1>
  <div id="lhero" class="lhero"></div>
  <div id="lbar" class="lbar"><label class="ls"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="lsearch" type="search" placeholder="Search 24 games" autocomplete="off" aria-label="Search games"></label><div id="lchips" class="lchips"></div></div>
